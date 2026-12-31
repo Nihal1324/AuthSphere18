@@ -28,7 +28,7 @@ spring:
    show-sql: true
    open-in-view: false
 
-logging:
-  level:
-    org.springframework.security: TRACE
+#logging:
+#  level:
+#    org.springframework.security: TRACE
 
