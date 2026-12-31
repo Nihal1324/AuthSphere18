@@ -4,7 +4,8 @@ import com.SpringSecurity.Auth_app.dtos.UserDto;
 import com.SpringSecurity.Auth_app.entities.User;
 import com.SpringSecurity.Auth_app.mapper.UserMapper;
 import com.SpringSecurity.Auth_app.repositories.UserRepository;
-
+import com.SpringSecurity.Auth_app.exceptions.ResourceNotFoundException;
+import com.SpringSecurity.Auth_app.exceptions.EmailAlreadyExistsException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -24,14 +25,14 @@ public class UserServiceImplementation implements UserService{
 
     private User findUserById(String userId){
     return userRepository.findById(UUID.fromString(userId))
-            .orElseThrow(() -> new NoSuchElementException("User not found"));
+            .orElseThrow(() -> new ResourceNotFoundException("User not found"));
     }
 
     @Override
     @Transactional
     public UserDto createUser(UserDto userDto) {
         if(userRepository.existsByEmail(userDto.getEmail())){
-            throw new IllegalArgumentException("Email already exists");
+            throw new EmailAlreadyExistsException("Email already exists");
         }
         User user=userMapper.dtoToEntity(userDto);
         user.setPassword(passwordEncoder.encode(userDto.getPassword()));
@@ -44,7 +45,7 @@ public class UserServiceImplementation implements UserService{
     @Transactional(readOnly = true)
     public UserDto getUserByEmail(String email) {
         User user=userRepository.findByEmail(email)
-                .orElseThrow(()->new NoSuchElementException("User not found"));
+                .orElseThrow(()->new ResourceNotFoundException("User not found"));
 
         return userMapper.entityToDto(user);
     }
@@ -56,7 +57,7 @@ public class UserServiceImplementation implements UserService{
         existingUser.setName(userDto.getName());
         existingUser.setImage(userDto.getImage());
         existingUser.setGender(userDto.getGender());
-
+        existingUser.setAddress(userDto.getAddress());
 
         return userMapper.entityToDto(existingUser);
     }
