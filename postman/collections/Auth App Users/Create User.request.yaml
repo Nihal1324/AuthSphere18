@@ -1,0 +1,48 @@
+$kind: http-request
+method: POST
+url: '{{base_url}}/api/v1/users'
+order: 1000
+headers:
+  - key: Content-Type
+    value: application/json
+  - key: X-CSRF-TOKEN
+    value: '{{csrf_token}}'
+body:
+  type: json
+  content: |-
+    {
+      "email": "user_{{$timestamp}}@example.com",
+      "name": "Nihal Malviya",
+      "password": "Password@123",
+      "gender": "Male",
+      "image": "https://example.com/nihal.jpg",
+      "address": {
+        "city": "Ujjain",
+        "state": "Madhya Pradesh",
+        "country": "India",
+        "pinCode": "456001",
+        "addressType": "HOME"
+      }
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status code is 201", function () {
+          pm.response.to.have.status(201);
+      });
+
+      const data = pm.response.json();
+
+      pm.test("Response contains user id and name", function () {
+          pm.expect(data.id).to.be.a("string").and.not.empty;
+          pm.expect(data.name).to.eql("Nihal Malviya");
+      });
+
+      pm.test("Password is not exposed", function () {
+          pm.expect(data).to.not.have.property("password");
+      });
+
+      if (data.id) {
+          pm.collectionVariables.set("testUserId", data.id);
+      }

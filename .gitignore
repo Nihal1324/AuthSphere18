@@ -15,3 +15,7 @@ target/
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Postman local variables
+postman/globals/
+.postman/

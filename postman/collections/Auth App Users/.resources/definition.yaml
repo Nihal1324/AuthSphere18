@@ -1,0 +1,19 @@
+$kind: collection
+name: Auth App Users
+variables:
+  - key: base_url
+    value: 'http://localhost:8083'
+  - key: csrf_token
+    value: ''
+    description: Fetch from GET {{base_url}}/csrf
+  - key: basic_username
+    value: ''
+  - key: basic_password
+    value: ''
+  - key: testUserId
+    value: ''
+auth:
+  type: basic
+  credentials:
+    username: '{{basic_username}}'
+    password: '{{basic_password}}'

@@ -1,0 +1,21 @@
+$kind: http-request
+method: DELETE
+url: "{{base_url}}/api/v1/users/{{testUserId}}"
+order: 2000
+headers:
+  X-CSRF-TOKEN: "{{csrf_token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 204", function () {
+          pm.response.to.have.status(204);
+      });
+
+      pm.test("Response body is empty", function () {
+          pm.expect(pm.response.text()).to.be.empty;
+      });
+
+      if (pm.response.code === 204) {
+          pm.collectionVariables.unset("testUserId");
+      }
+    language: text/javascript
