@@ -1,23 +1,23 @@
-package com.SpringSecurity.Auth_app.services;
+package com.SpringSecurity.Auth_app.services.implementation;
 
 import com.SpringSecurity.Auth_app.dtos.UserDto;
 import com.SpringSecurity.Auth_app.entities.User;
+import com.SpringSecurity.Auth_app.exceptions.EmailAlreadyExistsException;
+import com.SpringSecurity.Auth_app.exceptions.ResourceNotFoundException;
 import com.SpringSecurity.Auth_app.mapper.UserMapper;
 import com.SpringSecurity.Auth_app.repositories.UserRepository;
-import com.SpringSecurity.Auth_app.exceptions.ResourceNotFoundException;
-import com.SpringSecurity.Auth_app.exceptions.EmailAlreadyExistsException;
+import com.SpringSecurity.Auth_app.services.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.UUID;
-import java.util.NoSuchElementException;
 
 
 @Service
 @RequiredArgsConstructor
-public class UserServiceImplementation implements UserService{
+public class UserServiceImplementation implements UserService {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
