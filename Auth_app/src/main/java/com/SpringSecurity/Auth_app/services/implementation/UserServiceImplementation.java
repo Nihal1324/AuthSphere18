@@ -1,10 +1,12 @@
 package com.SpringSecurity.Auth_app.services.implementation;
 
 import com.SpringSecurity.Auth_app.dtos.UserDto;
+import com.SpringSecurity.Auth_app.entities.Role;
 import com.SpringSecurity.Auth_app.entities.User;
 import com.SpringSecurity.Auth_app.exceptions.EmailAlreadyExistsException;
 import com.SpringSecurity.Auth_app.exceptions.ResourceNotFoundException;
 import com.SpringSecurity.Auth_app.mapper.UserMapper;
+import com.SpringSecurity.Auth_app.repositories.RoleRepository;
 import com.SpringSecurity.Auth_app.repositories.UserRepository;
 import com.SpringSecurity.Auth_app.services.UserService;
 import lombok.RequiredArgsConstructor;
@@ -22,6 +24,7 @@ public class UserServiceImplementation implements UserService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final UserMapper userMapper;
+    private final RoleRepository roleRepository;
 
     private User findUserById(String userId){
     return userRepository.findById(UUID.fromString(userId))
@@ -37,6 +40,10 @@ public class UserServiceImplementation implements UserService {
         User user=userMapper.dtoToEntity(userDto);
         user.setPassword(passwordEncoder.encode(userDto.getPassword()));
 
+        Role defaultRole=roleRepository
+                .findByRoleName("ROLE_USER")
+                .orElseThrow(() -> new IllegalArgumentException("Default user Role not found"));
+        user.getRoles().add(defaultRole);
         User savedUser=userRepository.save(user);
         return userMapper.entityToDto(savedUser);
     }
